@@ -153,7 +153,11 @@
       border-radius: 999px;
       border: 1px solid transparent;
       font-weight: 700;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -214,7 +218,10 @@
       backdrop-filter: blur(14px);
       background: rgba(255, 255, 255, 0.72);
       border-bottom: 1px solid transparent;
-      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
     }
 
     .site-header.is-scrolled {
@@ -247,6 +254,7 @@
       box-shadow: 0 8px 22px rgba(17, 24, 39, 0.08);
       padding: 6px;
       border: 1px solid rgba(17,24,39,0.06);
+      flex-shrink: 0;
     }
 
     .brand-text {
@@ -426,7 +434,7 @@
         linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 100%);
       border: 1px solid rgba(255,255,255,0.75);
       box-shadow: var(--shadow-xl);
-      transform: rotateY(-10deg) rotateX(4deg);
+      transform: rotateY(-8deg) rotateX(3deg);
       transform-style: preserve-3d;
       overflow: hidden;
     }
@@ -455,6 +463,7 @@
       gap: 12px;
       font-weight: 800;
       letter-spacing: 0.04em;
+      min-width: 0;
     }
 
     .dash-brand img {
@@ -465,6 +474,7 @@
       background: #fff;
       border: 1px solid var(--line);
       object-fit: contain;
+      flex-shrink: 0;
     }
 
     .dash-status {
@@ -477,6 +487,8 @@
       color: #047857;
       font-size: 12px;
       font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .dash-status::before {
@@ -541,13 +553,15 @@
 
     .dash-main {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.95fr);
       gap: 14px;
+      align-items: start;
     }
 
     .panel {
       padding: 18px;
       box-shadow: var(--shadow-md);
+      min-width: 0;
     }
 
     .panel h3 {
@@ -561,8 +575,8 @@
       display: flex;
       align-items: end;
       gap: 10px;
-      height: 190px;
-      padding-top: 18px;
+      height: 170px;
+      padding-top: 12px;
     }
 
     .bar {
@@ -587,30 +601,49 @@
       font-size: 12px;
       color: var(--text-muted);
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .mini-list {
       display: grid;
       gap: 12px;
+      min-width: 0;
     }
 
     .mini-card {
-      padding: 14px;
-      display: flex;
+      padding: 14px 14px 14px 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+      min-width: 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mini-card > div:first-child {
+      min-width: 0;
+    }
+
+    .mini-copy {
+      min-width: 0;
     }
 
     .mini-card strong {
       display: block;
       font-size: 14px;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
+      line-height: 1.35;
+      word-break: keep-all;
+      overflow-wrap: normal;
     }
 
     .mini-card span {
+      display: block;
       font-size: 12px;
+      line-height: 1.5;
       color: var(--text-muted);
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .badge {
@@ -618,13 +651,16 @@
       align-items: center;
       justify-content: center;
       min-width: 62px;
-      padding: 8px 10px;
+      height: 34px;
+      padding: 0 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.04em;
       color: #fff;
       background: var(--grad-accent);
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .market-strip {
@@ -689,7 +725,10 @@
     .benefit-card {
       padding: 24px;
       box-shadow: var(--shadow-md);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
       position: relative;
       overflow: hidden;
     }
@@ -967,6 +1006,7 @@
       align-items: end;
       gap: 10px;
       margin: 22px 0 8px;
+      flex-wrap: wrap;
     }
 
     .price strong {
@@ -1145,6 +1185,37 @@
       font-size: 14px;
     }
 
+    .contact-subtle {
+      margin: 14px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(17,24,39,0.08);
+      display: grid;
+      gap: 8px;
+    }
+
+    .contact-subtle a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-soft);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      flex-wrap: wrap;
+    }
+
+    .contact-subtle a:hover {
+      color: var(--text);
+    }
+
+    .contact-subtle .label {
+      color: var(--text-muted);
+      min-width: 44px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
     .form-grid {
       display: grid;
       gap: 14px;
@@ -1173,7 +1244,10 @@
       border-radius: 14px;
       padding: 14px 16px;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
       color: var(--text);
     }
 
@@ -1224,6 +1298,24 @@
       font-weight: 600;
     }
 
+    .footer-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer-contact a {
+      color: var(--text-soft);
+      transition: color 0.2s ease;
+    }
+
+    .footer-contact a:hover {
+      color: var(--text);
+    }
+
     .reveal {
       opacity: 0;
       transform: translateY(28px);
@@ -1244,8 +1336,15 @@
       .hero-grid,
       .benefit-matrix,
       .pricing-wrap,
-      .cta-panel,
+      .cta-panel {
+        grid-template-columns: 1fr;
+      }
+
       .dash-main {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-list {
         grid-template-columns: 1fr;
       }
 
@@ -1364,6 +1463,29 @@
         font-size: clamp(30px, 9vw, 48px);
         line-height: 1.06;
         letter-spacing: -0.03em;
+      }
+
+      .dashboard {
+        padding: 16px;
+        transform: none;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dash-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .mini-card {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .badge {
+        margin-top: 4px;
       }
     }
 
@@ -1497,7 +1619,7 @@
 
                 <div class="mini-list">
                   <div class="mini-card">
-                    <div>
+                    <div class="mini-copy">
                       <strong>在庫アラート</strong>
                       <span>欠品前に自動で通知</span>
                     </div>
@@ -1505,7 +1627,7 @@
                   </div>
 
                   <div class="mini-card">
-                    <div>
+                    <div class="mini-copy">
                       <strong>価格改定</strong>
                       <span>競争力を保ちながら利益率を最適化</span>
                     </div>
@@ -1513,7 +1635,7 @@
                   </div>
 
                   <div class="mini-card">
-                    <div>
+                    <div class="mini-copy">
                       <strong>出品一括操作</strong>
                       <span>登録・更新・管理をスムーズに</span>
                     </div>
@@ -2071,17 +2193,28 @@
 
             <div class="cta-actions">
               <a href="#contact-form" class="btn btn-primary">今すぐ30日無料トライアル</a>
-              <a href="mailto:info@example.com" class="btn btn-dark">お問い合わせ</a>
+              <a href="mailto:masato20201122@yahoo.co.jp" class="btn btn-dark">お問い合わせ</a>
             </div>
           </div>
 
           <div class="contact-card" id="contact-form">
             <h3>お問い合わせ・お申し込み</h3>
             <p>
-              フォーム送信先は、公開時に実際の受付導線へ差し替えてください。
+              ご相談内容に応じて、フォーム・メールのどちらでもお問い合わせいただけます。
             </p>
 
-            <form action="#" method="post" class="form-grid" onsubmit="event.preventDefault(); alert('送信先を設定してください。');">
+            <div class="contact-subtle">
+              <a href="mailto:masato20201122@yahoo.co.jp">
+                <span class="label">Email</span>
+                <span>masato20201122@yahoo.co.jp</span>
+              </a>
+              <a href="tel:+818034916457">
+                <span class="label">Phone</span>
+                <span>+81 80-3491-6457</span>
+              </a>
+            </div>
+
+            <form action="#" method="post" class="form-grid" onsubmit="event.preventDefault(); alert('送信先を設定してください。');" style="margin-top: 18px;">
               <div class="form-grid two">
                 <div class="field">
                   <label for="name">お名前</label>
@@ -2131,6 +2264,11 @@
           <a href="#pricing">料金</a>
           <a href="#faq">FAQ</a>
           <a href="#contact">お問い合わせ</a>
+        </div>
+
+        <div class="footer-contact">
+          <a href="mailto:masato20201122@yahoo.co.jp">masato20201122@yahoo.co.jp</a>
+          <a href="tel:+818034916457">+81 80-3491-6457</a>
         </div>
 
         <p>© 2026 GNAS. All Rights Reserved.</p>
