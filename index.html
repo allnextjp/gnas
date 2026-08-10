@@ -39,10 +39,11 @@
       --header-h: 78px;
       --grad-primary: linear-gradient(135deg, #ffb74a 0%, #ff9900 45%, #ea7a00 100%);
       --grad-accent: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
-      --grad-hero: radial-gradient(circle at 20% 10%, rgba(255,153,0,0.16), transparent 30%),
-                   radial-gradient(circle at 80% 20%, rgba(37,99,235,0.14), transparent 28%),
-                   radial-gradient(circle at 70% 75%, rgba(255,153,0,0.10), transparent 26%),
-                   linear-gradient(180deg, #ffffff 0%, #fbfbfc 100%);
+      --grad-hero:
+        radial-gradient(circle at 20% 10%, rgba(255,153,0,0.16), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(37,99,235,0.14), transparent 28%),
+        radial-gradient(circle at 70% 75%, rgba(255,153,0,0.10), transparent 26%),
+        linear-gradient(180deg, #ffffff 0%, #fbfbfc 100%);
     }
 
     * {
@@ -344,9 +345,14 @@
 
     .hero-copy h1 {
       margin: 20px 0 20px;
-      font-size: clamp(40px, 7vw, 82px);
-      line-height: 0.98;
-      letter-spacing: -0.05em;
+      font-size: clamp(34px, 5.8vw, 72px);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-copy h1 .headline-line {
+      display: block;
+      white-space: nowrap;
     }
 
     .hero-copy h1 .accent {
@@ -1355,7 +1361,9 @@
       }
 
       .hero-copy h1 {
-        font-size: clamp(38px, 13vw, 58px);
+        font-size: clamp(30px, 9vw, 48px);
+        line-height: 1.06;
+        letter-spacing: -0.03em;
       }
     }
 
@@ -1421,8 +1429,8 @@
             </span>
 
             <h1>
-              Amazon販売を、<br />
-              <span class="accent">もっとシンプルに。</span>
+              <span class="headline-line">Amazon販売を、</span>
+              <span class="headline-line accent">もっとシンプルに。</span>
             </h1>
 
             <p>
