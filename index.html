@@ -12,6 +12,7 @@
   <meta property="og:title" content="GNAS | Amazon販売を、もっとシンプルに。" />
   <meta property="og:description" content="在庫管理・価格改定・出品管理を一元化し、販売機会の最大化を実現するAmazon販売支援システム。" />
   <meta property="og:type" content="website" />
+
   <style>
     :root {
       --bg: #ffffff;
@@ -304,6 +305,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      position: relative;
     }
 
     .menu-toggle span,
@@ -456,6 +458,7 @@
       padding: 4px;
       background: #fff;
       border: 1px solid var(--line);
+      object-fit: contain;
     }
 
     .dash-status {
@@ -758,15 +761,6 @@
       font-size: 15px;
     }
 
-    .problem-card .point,
-    .solution-card .point,
-    .feature-list li,
-    .benefit-list li,
-    .pricing-list li {
-      color: var(--text-soft);
-      font-size: 14px;
-    }
-
     .feature-list,
     .benefit-list,
     .pricing-list {
@@ -783,6 +777,8 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
+      color: var(--text-soft);
+      font-size: 14px;
     }
 
     .feature-list li::before,
@@ -1238,18 +1234,6 @@
       background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
     @media (max-width: 1080px) {
       .hero-grid,
       .benefit-matrix,
@@ -1308,7 +1292,6 @@
 
       .menu-toggle {
         display: inline-flex;
-        position: relative;
       }
 
       .hero {
@@ -1399,7 +1382,7 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="GNAS トップへ戻る">
-        <img src="./assets/gnas-logo.png" alt="GNAS ロゴ" class="brand-logo" />
+        <img src="https://prospective-jade-etkodkut.edgeone.dev/file.png" alt="GNAS ロゴ" class="brand-logo" />
         <span class="brand-text">
           <strong>GNAS</strong>
           <span>Global NAS System</span>
@@ -1436,10 +1419,12 @@
               <span class="dot"></span>
               Amazon販売支援システム
             </span>
+
             <h1>
               Amazon販売を、<br />
               <span class="accent">もっとシンプルに。</span>
             </h1>
+
             <p>
               在庫管理・価格改定・出品管理を一元化し、
               販売機会の最大化を実現するAmazon販売支援システム。
@@ -1460,10 +1445,11 @@
 
           <div class="hero-card-wrap reveal">
             <div class="hero-glow"></div>
+
             <div class="dashboard" aria-label="GNAS サービスイメージ">
               <div class="dash-top">
                 <div class="dash-brand">
-                  <img src="./assets/gnas-logo.png" alt="" />
+                  <img src="https://prospective-jade-etkodkut.edgeone.dev/file.png" alt="GNAS ロゴ" />
                   <span>GNAS Dashboard</span>
                 </div>
                 <div class="dash-status">販売最適化 稼働中</div>
@@ -1509,6 +1495,7 @@
                     </div>
                     <div class="badge">LIVE</div>
                   </div>
+
                   <div class="mini-card">
                     <div>
                       <strong>価格改定</strong>
@@ -1516,6 +1503,7 @@
                     </div>
                     <div class="badge" style="background: var(--grad-primary); color:#111;">AUTO</div>
                   </div>
+
                   <div class="mini-card">
                     <div>
                       <strong>出品一括操作</strong>
@@ -1527,7 +1515,7 @@
               </div>
             </div>
           </div>
-        </div>
+        </div><!-- /hero-grid -->
 
         <div class="market-strip reveal">
           <div class="market-box">
@@ -1535,6 +1523,7 @@
               <strong>世界15マーケットプレイスに対応</strong>
               <span>国内運用から越境展開まで、ひとつの運用体験へ。</span>
             </div>
+
             <div class="market-flags" aria-label="対応マーケットプレイス例">
               <span>🇯🇵 日本</span>
               <span>🇺🇸 アメリカ</span>
@@ -2122,7 +2111,7 @@
     <div class="container">
       <div class="footer-box">
         <div class="brand" style="pointer-events:none;">
-          <img src="./assets/gnas-logo.png" alt="GNAS ロゴ" class="brand-logo" />
+          <img src="https://prospective-jade-etkodkut.edgeone.dev/file.png" alt="GNAS ロゴ" class="brand-logo" />
           <span class="brand-text">
             <strong>GNAS</strong>
             <span>Global NAS System</span>
