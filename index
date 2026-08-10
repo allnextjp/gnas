@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GNAS | Amazon販売を、もっとシンプルに。</title>
+  <meta
+    name="description"
+    content="GNASはAmazon出品者向けの販売管理システムです。在庫管理・価格改定・出品管理を一元化し、販売機会の最大化を実現します。月額22,000円（税込）、30日無料トライアル実施中。"
+  />
+  <meta name="theme-color" content="#FF9900" />
+  <meta property="og:title" content="GNAS | Amazon販売を、もっとシンプルに。" />
+  <meta property="og:description" content="在庫管理・価格改定・出品管理を一元化し、販売機会の最大化を実現するAmazon販売支援システム。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f7f8fa;
+      --bg-card: rgba(255, 255, 255, 0.78);
+      --text: #111827;
+      --text-soft: #4b5563;
+      --text-muted: #6b7280;
+      --line: rgba(17, 24, 39, 0.08);
+      --line-strong: rgba(17, 24, 39, 0.14);
+      --primary: #FF9900;
+      --primary-deep: #e88900;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --success: #10b981;
+      --shadow-xl: 0 30px 80px rgba(17, 24, 39, 0.10);
+      --shadow-lg: 0 16px 40px rgba(17, 24, 39, 0.08);
+      --shadow-md: 0 10px 24px rgba(17, 24, 39, 0.06);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --container: 1180px;
+      --header-h: 78px;
+      --grad-primary: linear-gradient(135deg, #ffb74a 0%, #ff9900 45%, #ea7a00 100%);
+      --grad-accent: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+      --grad-hero: radial-gradient(circle at 20% 10%, rgba(255,153,0,0.16), transparent 30%),
+                   radial-gradient(circle at 80% 20%, rgba(37,99,235,0.14), transparent 28%),
+                   radial-gradient(circle at 70% 75%, rgba(255,153,0,0.10), transparent 26%),
+                   linear-gradient(180deg, #ffffff 0%, #fbfbfc 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        "Inter",
+        "Hiragino Sans",
+        "Hiragino Kaku Gothic ProN",
+        "Yu Gothic",
+        "Meiryo",
+        sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,153,0,0.08), transparent 18%),
+        radial-gradient(circle at bottom right, rgba(37,99,235,0.06), transparent 18%),
+        var(--bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--container));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 110px 0;
+      position: relative;
+    }
+
+    .section-sm {
+      padding: 88px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.12);
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.12);
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 54px;
+    }
+
+    .section-head h2 {
+      margin: 18px 0 14px;
+      font-size: clamp(30px, 5vw, 54px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 18px;
+      color: var(--text-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #111;
+      background: var(--grad-primary);
+      box-shadow: 0 16px 28px rgba(255,153,0,0.24);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 22px 34px rgba(255,153,0,0.28);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.75);
+      border-color: var(--line-strong);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-secondary:hover {
+      background: #fff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-dark {
+      color: #fff;
+      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+      box-shadow: 0 16px 30px rgba(17, 24, 39, 0.18);
+    }
+
+    .btn-dark:hover {
+      box-shadow: 0 20px 36px rgba(17, 24, 39, 0.22);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .link-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.72);
+      border-bottom: 1px solid transparent;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: var(--line);
+      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.04);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      object-fit: contain;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(17, 24, 39, 0.08);
+      padding: 6px;
+      border: 1px solid rgba(17,24,39,0.06);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-text strong {
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-text span {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--text-soft);
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.8);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .menu-toggle span,
+    .menu-toggle::before,
+    .menu-toggle::after {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 999px;
+      position: absolute;
+      transition: 0.2s ease;
+    }
+
+    .menu-toggle span { transform: translateY(0); }
+    .menu-toggle::before { transform: translateY(-6px); }
+    .menu-toggle::after { transform: translateY(6px); }
+
+    .menu-toggle.active span { opacity: 0; }
+    .menu-toggle.active::before { transform: rotate(45deg); }
+    .menu-toggle.active::after { transform: rotate(-45deg); }
+
+    .hero {
+      padding: 54px 0 80px;
+      background: var(--grad-hero);
+      overflow: clip;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 54px;
+      align-items: center;
+      min-height: calc(100vh - var(--header-h) - 30px);
+    }
+
+    .hero-copy h1 {
+      margin: 20px 0 20px;
+      font-size: clamp(40px, 7vw, 82px);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+    }
+
+    .hero-copy h1 .accent {
+      background: linear-gradient(135deg, #111827 0%, #1f2937 45%, #2563eb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      max-width: 640px;
+      font-size: clamp(17px, 2vw, 20px);
+      color: var(--text-soft);
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-micro {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      color: var(--text-soft);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero-micro span {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-micro i {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--success);
+      box-shadow: 0 0 0 6px rgba(16,185,129,0.12);
+      display: inline-block;
+    }
+
+    .hero-card-wrap {
+      position: relative;
+      perspective: 1200px;
+    }
+
+    .hero-glow {
+      position: absolute;
+      inset: auto 10% 0 10%;
+      height: 120px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255,153,0,0.28), transparent 60%);
+      filter: blur(18px);
+      transform: translateY(30px);
+      z-index: 0;
+    }
+
+    .dashboard {
+      position: relative;
+      z-index: 1;
+      border-radius: 32px;
+      padding: 22px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 100%);
+      border: 1px solid rgba(255,255,255,0.75);
+      box-shadow: var(--shadow-xl);
+      transform: rotateY(-10deg) rotateX(4deg);
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+
+    .dashboard::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(37,99,235,0.10), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(255,153,0,0.10), transparent 26%);
+      pointer-events: none;
+    }
+
+    .dash-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .dash-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .dash-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      padding: 4px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .dash-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(16,185,129,0.10);
+      color: #047857;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dash-status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #10b981;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card,
+    .panel,
+    .mini-card,
+    .pricing-card,
+    .problem-card,
+    .solution-card,
+    .feature-card,
+    .benefit-card,
+    .faq-item,
+    .contact-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+    }
+
+    .stat-card {
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .stat-card strong {
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .stat-card small {
+      color: var(--text-soft);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .dash-main {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 14px;
+    }
+
+    .panel {
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .panel h3 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    .chart {
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      height: 190px;
+      padding-top: 18px;
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: 16px 16px 8px 8px;
+      background: linear-gradient(180deg, rgba(37,99,235,0.28), rgba(37,99,235,0.95));
+      position: relative;
+      min-width: 26px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+
+    .bar.orange {
+      background: linear-gradient(180deg, rgba(255,153,0,0.28), rgba(255,153,0,0.98));
+    }
+
+    .bar::after {
+      content: attr(data-label);
+      position: absolute;
+      bottom: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mini-card {
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .mini-card span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 62px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: var(--grad-accent);
+    }
+
+    .market-strip {
+      padding-top: 30px;
+    }
+
+    .market-box {
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-md);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .market-copy strong {
+      font-size: 16px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .market-copy span {
+      color: var(--text-soft);
+      font-size: 14px;
+    }
+
+    .market-flags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .market-flags span {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .grid-4,
+    .grid-3,
+    .grid-2 {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .problem-card,
+    .solution-card,
+    .feature-card,
+    .benefit-card {
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .problem-card:hover,
+    .solution-card:hover,
+    .feature-card:hover,
+    .benefit-card:hover,
+    .faq-item:hover,
+    .pricing-card:hover,
+    .contact-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--line-strong);
+    }
+
+    .problem-card::before,
+    .solution-card::before,
+    .feature-card::before,
+    .benefit-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(255,153,0,0.8), rgba(37,99,235,0.8));
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .problem-card:hover::before,
+    .solution-card:hover::before,
+    .feature-card:hover::before,
+    .benefit-card:hover::before {
+      opacity: 1;
+    }
+
+    .icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.72)),
+        linear-gradient(135deg, rgba(255,153,0,0.12), rgba(37,99,235,0.10));
+      border: 1px solid rgba(17,24,39,0.07);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .icon-wrap svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--text);
+    }
+
+    .problem-card h3,
+    .solution-card h3,
+    .feature-card h3,
+    .benefit-card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .problem-card p,
+    .solution-card p,
+    .feature-card p,
+    .benefit-card p {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 15px;
+    }
+
+    .problem-card .point,
+    .solution-card .point,
+    .feature-list li,
+    .benefit-list li,
+    .pricing-list li {
+      color: var(--text-soft);
+      font-size: 14px;
+    }
+
+    .feature-list,
+    .benefit-list,
+    .pricing-list {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .feature-list li,
+    .benefit-list li,
+    .pricing-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .feature-list li::before,
+    .benefit-list li::before,
+    .pricing-list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin-top: 8px;
+      border-radius: 999px;
+      flex: 0 0 auto;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 0 0 5px rgba(255,153,0,0.10);
+    }
+
+    .band {
+      padding: 24px 28px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(17,24,39,0.98), rgba(31,41,55,0.96));
+      color: #fff;
+      box-shadow: var(--shadow-xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .band strong {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .band p {
+      margin: 0;
+      color: rgba(255,255,255,0.78);
+      max-width: 720px;
+    }
+
+    .benefit-matrix {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+
+    .stats-feature {
+      padding: 28px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .big-numbers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .big-number {
+      padding: 22px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+    }
+
+    .big-number strong {
+      display: block;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      margin-bottom: 8px;
+    }
+
+    .big-number span {
+      display: block;
+      font-size: 14px;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    .big-number small {
+      display: block;
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .map-card {
+      padding: 28px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,153,0,0.14), transparent 24%),
+        radial-gradient(circle at 80% 15%, rgba(37,99,235,0.14), transparent 24%),
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      min-height: 100%;
+    }
+
+    .map-card h3 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .map-card p {
+      margin: 0 0 22px;
+      color: var(--text-soft);
+    }
+
+    .world-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .world-grid span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 10px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .pricing-wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      padding: 34px;
+      box-shadow: var(--shadow-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card.featured {
+      background:
+        radial-gradient(circle at top right, rgba(255,153,0,0.15), transparent 28%),
+        linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
+    }
+
+    .pricing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255,153,0,0.12);
+      color: #9a5d00;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .pricing-card h3 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      letter-spacing: -0.03em;
+    }
+
+    .price {
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      margin: 22px 0 8px;
+    }
+
+    .price strong {
+      font-size: clamp(48px, 7vw, 74px);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .price span {
+      font-size: 16px;
+      color: var(--text-soft);
+      padding-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .trial {
+      margin: 0 0 20px;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .pricing-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .pricing-side {
+      display: grid;
+      gap: 20px;
+    }
+
+    .pricing-side .pricing-card {
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .faq-q .q-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .faq-index {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(255,153,0,0.10);
+      color: var(--primary-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .faq-icon {
+      width: 22px;
+      height: 22px;
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .faq-icon::before,
+    .faq-icon::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 16px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 999px;
+      transform: translate(-50%, -50%);
+      transition: 0.24s ease;
+    }
+
+    .faq-icon::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    .faq-item.active .faq-icon::after {
+      transform: translate(-50%, -50%) rotate(0deg);
+      opacity: 0;
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+
+    .faq-a-inner {
+      padding: 0 24px 22px 24px;
+      color: var(--text-soft);
+      font-size: 15px;
+    }
+
+    .cta-panel {
+      padding: 42px;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at top left, rgba(255,153,0,0.18), transparent 22%),
+        radial-gradient(circle at bottom right, rgba(37,99,235,0.18), transparent 22%),
+        linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-xl);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .cta-panel h2 {
+      margin: 16px 0 14px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+    }
+
+    .cta-panel p {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 18px;
+      max-width: 650px;
+    }
+
+    .cta-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .contact-card {
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-card h3 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+
+    .contact-card p {
+      margin: 0 0 20px;
+      color: var(--text-soft);
+      font-size: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-grid.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(17,24,39,0.12);
+      background: rgba(255,255,255,0.86);
+      border-radius: 14px;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      color: var(--text);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: rgba(37,99,235,0.34);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.10);
+      background: #fff;
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-note {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .site-footer {
+      padding: 30px 0 50px;
+    }
+
+    .footer-box {
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-box p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--text-soft);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .soft-bg {
+      background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .benefit-matrix,
+      .pricing-wrap,
+      .cta-panel,
+      .dash-main {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .dashboard {
+        transform: none;
+      }
+
+      .cta-panel {
+        padding: 34px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav {
+        position: fixed;
+        top: calc(var(--header-h) + 8px);
+        left: 20px;
+        right: 20px;
+        padding: 18px;
+        border-radius: 24px;
+        background: rgba(255,255,255,0.96);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-xl);
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav.open {
+        display: flex;
+      }
+
+      .nav-links,
+      .nav-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links a {
+        padding: 10px 4px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        position: relative;
+      }
+
+      .hero {
+        padding-top: 32px;
+      }
+
+      .section {
+        padding: 84px 0;
+      }
+
+      .market-box,
+      .band,
+      .footer-box {
+        align-items: flex-start;
+      }
+
+      .stats-grid,
+      .big-numbers,
+      .world-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid.two {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(calc(100% - 28px), var(--container));
+      }
+
+      .hero-actions,
+      .cta-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn,
+      .cta-actions .btn {
+        width: 100%;
+      }
+
+      .grid-4,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-card,
+      .stats-feature,
+      .map-card,
+      .cta-panel,
+      .contact-card {
+        padding: 24px;
+      }
+
+      .section-head p,
+      .cta-panel p,
+      .hero-copy p {
+        font-size: 16px;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(38px, 13vw, 58px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="GNAS トップへ戻る">
+        <img src="./assets/gnas-logo.png" alt="GNAS ロゴ" class="brand-logo" />
+        <span class="brand-text">
+          <strong>GNAS</strong>
+          <span>Global NAS System</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false">
+        <span></span>
+      </button>
+
+      <nav class="nav" id="siteNav" aria-label="グローバルナビゲーション">
+        <div class="nav-links">
+          <a href="#problems">課題</a>
+          <a href="#solutions">解決策</a>
+          <a href="#features">機能</a>
+          <a href="#benefits">導入メリット</a>
+          <a href="#pricing">料金</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="nav-actions">
+          <a href="#contact" class="btn btn-secondary">お問い合わせ</a>
+          <a href="#pricing" class="btn btn-primary">30日無料トライアル</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <span class="eyebrow">
+              <span class="dot"></span>
+              Amazon販売支援システム
+            </span>
+            <h1>
+              Amazon販売を、<br />
+              <span class="accent">もっとシンプルに。</span>
+            </h1>
+            <p>
+              在庫管理・価格改定・出品管理を一元化し、
+              販売機会の最大化を実現するAmazon販売支援システム。
+              日々の煩雑な運営業務を、GNASがスマートに整えます。
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">今すぐ30日無料トライアル</a>
+              <a href="#features" class="btn btn-secondary">機能を見る</a>
+            </div>
+
+            <div class="hero-micro" aria-label="主な特徴">
+              <span><i></i>月額22,000円（税込）</span>
+              <span><i></i>世界15マーケットプレイス対応</span>
+              <span><i></i>Amazon FBM出品者向け</span>
+            </div>
+          </div>
+
+          <div class="hero-card-wrap reveal">
+            <div class="hero-glow"></div>
+            <div class="dashboard" aria-label="GNAS サービスイメージ">
+              <div class="dash-top">
+                <div class="dash-brand">
+                  <img src="./assets/gnas-logo.png" alt="" />
+                  <span>GNAS Dashboard</span>
+                </div>
+                <div class="dash-status">販売最適化 稼働中</div>
+              </div>
+
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <span>在庫同期</span>
+                  <strong>99.9%</strong>
+                  <small>リアルタイム可視化</small>
+                </div>
+                <div class="stat-card">
+                  <span>価格更新</span>
+                  <strong>24h</strong>
+                  <small>市場変動へ迅速対応</small>
+                </div>
+                <div class="stat-card">
+                  <span>対応国</span>
+                  <strong>15</strong>
+                  <small>複数市場を一元管理</small>
+                </div>
+              </div>
+
+              <div class="dash-main">
+                <div class="panel">
+                  <h3>売上機会の最大化</h3>
+                  <div class="chart" aria-hidden="true">
+                    <div class="bar orange" style="height: 42%;" data-label="月"></div>
+                    <div class="bar" style="height: 56%;" data-label="火"></div>
+                    <div class="bar orange" style="height: 48%;" data-label="水"></div>
+                    <div class="bar" style="height: 74%;" data-label="木"></div>
+                    <div class="bar orange" style="height: 68%;" data-label="金"></div>
+                    <div class="bar" style="height: 86%;" data-label="土"></div>
+                    <div class="bar orange" style="height: 78%;" data-label="日"></div>
+                  </div>
+                </div>
+
+                <div class="mini-list">
+                  <div class="mini-card">
+                    <div>
+                      <strong>在庫アラート</strong>
+                      <span>欠品前に自動で通知</span>
+                    </div>
+                    <div class="badge">LIVE</div>
+                  </div>
+                  <div class="mini-card">
+                    <div>
+                      <strong>価格改定</strong>
+                      <span>競争力を保ちながら利益率を最適化</span>
+                    </div>
+                    <div class="badge" style="background: var(--grad-primary); color:#111;">AUTO</div>
+                  </div>
+                  <div class="mini-card">
+                    <div>
+                      <strong>出品一括操作</strong>
+                      <span>登録・更新・管理をスムーズに</span>
+                    </div>
+                    <div class="badge">SYNC</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="market-strip reveal">
+          <div class="market-box">
+            <div class="market-copy">
+              <strong>世界15マーケットプレイスに対応</strong>
+              <span>国内運用から越境展開まで、ひとつの運用体験へ。</span>
+            </div>
+            <div class="market-flags" aria-label="対応マーケットプレイス例">
+              <span>🇯🇵 日本</span>
+              <span>🇺🇸 アメリカ</span>
+              <span>🇬🇧 イギリス</span>
+              <span>🇩🇪 ドイツ</span>
+              <span>🇫🇷 フランス</span>
+              <span>🇮🇹 イタリア</span>
+              <span>🇪🇸 スペイン</span>
+              <span>…ほか15市場</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft-bg" id="problems">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">
+            <span class="dot"></span>
+            Amazon販売の課題
+          </span>
+          <h2>Amazon販売で、こんな悩みはありませんか？</h2>
+          <p>
+            手作業中心の運営では、価格変更・在庫把握・複数国の管理が煩雑になり、
+            本来伸ばせる売上機会を逃してしまうことがあります。
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="problem-card reveal">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                <path d="M12 8v5l3 2" />
+                <circle cx="12" cy="12" r="8" />
+              </svg>
+            </div>
+            <h3>価格変更が大変</h3>
+            <p>
+              市場価格に合わせた調整を都度行うのは手間がかかり、
+              スピードも精度も落ちやすくなります。
+            </p>
+          </article>
+
+          <article class="problem-card reveal">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                <path d="M4 7h16M7 4v16M17 4v16M4 17h16" />
+              </svg>
+            </div>
+            <h3>在庫管理が煩雑</h3>
+            <p>
+              商品数が増えるほど在庫の見落としや更新漏れが発生し、
+              欠品や販売機会損失につながります。
+            </p>
+          </article>
+
+          <article class="problem-card reveal">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+              </svg>
+            </div>
+            <h3>複数国管理が難しい</h3>
+            <p>
+              マーケットプレイスごとの運用差分が増えるほど、
+              管理コストと判断負荷が高まります。
+            </p>
+          </article>
+
+          <article class="problem-card reveal">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                <path d="M5 15l4-4 3 3 7-7" />
+                <path d="M19 10V4h-6" />
+              </svg>
+            </div>
+            <h3>販売機会を逃してしまう</h3>
+            <p>
+              最適な価格・在庫・出品状態を維持できないと、
+              競争力が落ちて売上に直結します。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="solutions">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">
+            <span class="dot"></span>
+            GNASの解決力
+          </span>
+          <h2>GNASなら、すべてをひとつの運用体験に。</h2>
+          <p>
+            Amazon販売に必要な重要業務を一元化することで、
+            スピード・精度・再現性を高め、効率的な店舗運営を支援します。
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="solution-card reveal">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                <rect x="4" y="5" width="16" height="14" rx="2" />
+                <path d="M8 9h8M8 13h5" />
+              </svg>
+            </div>
+            <h3>業務を一元管理</h3>
+            <p>
+              在庫・価格・出品を分断せず、ひとつの画面設計で管理。
+              運用のばらつきを減らし、判断を早くします。
+            </p>
+          </article>
+
+          <article class="solution-card reveal">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                <path d="M12 3v18M3 12h18" />
+                <circle cx="12" cy="12" r="9" />
+              </svg>
+            </div>
+            <h3>販売機会を最大化</h3>
+            <p>
+              欠品や価格競争の遅れを防ぎ、
+              取りこぼしていた売上機会を着実に拾える運用へ導きます。
+            </p>
+          </article>
+
+          <article class="solution-card reveal">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                <path d="M4 12h7V4l9 8-9 8v-8H4z" />
+              </svg>
+            </div>
+            <h3>複数市場へスムーズ展開</h3>
+            <p>
+              世界15マーケットプレイスに対応し、
+              国内運用から越境運用まで、拡張しやすい体制をつくれます。
+            </p>
+          </article>
+        </div>
+
+        <div class="band reveal" style="margin-top: 28px;">
+          <div>
+            <strong>運営の複雑さを減らし、売上の伸びしろを増やす。</strong>
+            <p>
+              GNASは、Amazon FBM出品者・中古販売事業者・リユース事業者・ネットショップ運営者・EC事業者のための販売支援システムです。
+            </p>
+          </div>
+          <a href="#contact" class="btn btn-primary">無料トライアルを申し込む</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft-bg" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">
+            <span class="dot"></span>
+            主な機能
+          </span>
+          <h2>必要な機能を、わかりやすく、強く。</h2>
+          <p>
+            運営実務に直結する機能を、カードUIで直感的に設計。
+            毎日使う管理画面だからこそ、見やすさと信頼感にこだわっています。
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card reveal">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                <path d="M4 7h16M4 12h10M4 17h7" />
+                <rect x="3" y="4" width="18" height="16" rx="3" />
+              </svg>
+            </div>
+            <h3>在庫管理</h3>
+            <p>
+              商品の在庫状況をリアルタイムで管理し、欠品リスクを抑えながら、
+              販売機会を逃しにくい運用を支えます。
+            </p>
+            <ul class="feature-list">
+              <li>在庫切れ防止</li>
+              <li>在庫状況の可視化</li>
+              <li>販売機会の最大化</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                <path d="M4 15l4-4 3 3 7-7" />
+                <path d="M19 10V4h-6" />
+              </svg>
+            </div>
+            <h3>価格改定</h3>
+            <p>
+              市場価格に合わせた価格管理を行い、
+              競争力と利益率のバランスを取りながら運用できます。
+            </p>
+            <ul class="feature-list">
+              <li>価格変更の効率化</li>
+              <li>競争力維持</li>
+              <li>利益率向上</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                <path d="M6 8h12M6 12h12M6 16h8" />
+                <rect x="4" y="5" width="16" height="14" rx="2" />
+              </svg>
+            </div>
+            <h3>出品管理</h3>
+            <p>
+              Amazon商品の登録・更新・整理を効率化し、
+              出品作業にかかる時間とミスを減らします。
+            </p>
+            <ul class="feature-list">
+              <li>商品登録</li>
+              <li>出品管理</li>
+              <li>一括操作</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">
+            <span class="dot"></span>
+            導入メリット
+          </span>
+          <h2>導入した瞬間から、運営の質が変わる。</h2>
+          <p>
+            GNASは、単なる管理ツールではなく、
+            Amazon販売を継続的に伸ばすための運用基盤として機能します。
+          </p>
+        </div>
+
+        <div class="benefit-matrix">
+          <div class="stats-feature reveal">
+            <h3 style="margin:0 0 10px; font-size:30px; letter-spacing:-0.03em;">数字で伝わる、導入価値</h3>
+            <p style="margin:0; color:var(--text-soft);">
+              現場で重視される「効率」「機会損失の防止」「拡張性」を、
+              わかりやすい指標で訴求できる構成にしています。
+            </p>
+
+            <div class="big-numbers">
+              <div class="big-number">
+                <strong>15</strong>
+                <span>マーケットプレイス対応</span>
+                <small>国内外の販路管理を一元化</small>
+              </div>
+              <div class="big-number">
+                <strong>24h</strong>
+                <span>価格運用を高速化</span>
+                <small>変化の早い市場にも対応</small>
+              </div>
+              <div class="big-number">
+                <strong>30日</strong>
+                <span>無料トライアル</span>
+                <small>正式導入前にじっくり検証可能</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card reveal">
+            <h3>世界15市場を、<br />もっとなめらかに。</h3>
+            <p>
+              越境販売を見据えた運用でも、複雑化しやすい業務を整理し、
+              チームで再現しやすい管理体制を構築できます。
+            </p>
+
+            <div class="world-grid">
+              <span>日本</span>
+              <span>アメリカ</span>
+              <span>イギリス</span>
+              <span>ドイツ</span>
+              <span>フランス</span>
+              <span>イタリア</span>
+              <span>スペイン</span>
+              <span>カナダ</span>
+              <span>ほか15市場</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 24px;">
+          <article class="benefit-card reveal">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                <path d="M7 4v16M17 4v16M4 9h16M4 15h16" />
+              </svg>
+            </div>
+            <h3>価格管理の自動化</h3>
+            <p>
+              手作業での更新頻度を減らし、競争力と利益率の両立を目指せます。
+            </p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+            <h3>出品作業時間の削減</h3>
+            <p>
+              登録・更新・運用の導線を整理し、日々のオペレーションを軽くします。
+            </p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                <path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7l7-4z" />
+              </svg>
+            </div>
+            <h3>業務の標準化</h3>
+            <p>
+              属人化しやすいAmazon運営を整理し、チームで回しやすい体制へ導きます。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft-bg" id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">
+            <span class="dot"></span>
+            料金
+          </span>
+          <h2>はじめやすく、続けやすい料金設計。</h2>
+          <p>
+            正式リリース記念として、現在は30日無料トライアルを実施中。
+            実運用の中で、導入効果を確認しながらご検討いただけます。
+          </p>
+        </div>
+
+        <div class="pricing-wrap">
+          <article class="pricing-card featured reveal">
+            <div class="pricing-badge">POPULAR PLAN</div>
+            <h3>スタンダードプラン</h3>
+            <p style="margin:0; color:var(--text-soft);">
+              Amazon販売の主要業務を一元化し、効率化と販売機会最大化を支援します。
+            </p>
+
+            <div class="price">
+              <strong>¥22,000</strong>
+              <span>/ 月額（税込）</span>
+            </div>
+
+            <p class="trial">正式リリース記念 30日無料トライアル実施中</p>
+
+            <ul class="pricing-list">
+              <li>在庫管理</li>
+              <li>価格改定</li>
+              <li>出品管理</li>
+              <li>複数マーケットプレイス管理</li>
+              <li>Amazon FBM出品者向け運用に最適化</li>
+            </ul>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:24px;">
+              <a href="#contact" class="btn btn-primary">30日無料トライアルを始める</a>
+              <a href="#faq" class="btn btn-secondary">よくある質問を見る</a>
+            </div>
+
+            <p class="pricing-note">
+              ※ 実際の導入時は、運用体制や必要機能に応じてご案内文言を調整してください。
+            </p>
+          </article>
+
+          <div class="pricing-side">
+            <article class="pricing-card reveal">
+              <h3 style="font-size:24px;">こんな方におすすめ</h3>
+              <ul class="benefit-list">
+                <li>中古販売事業者</li>
+                <li>リユース事業者</li>
+                <li>ネットショップ運営者</li>
+                <li>EC事業者</li>
+                <li>Amazon FBM出品者</li>
+              </ul>
+            </article>
+
+            <article class="pricing-card reveal">
+              <h3 style="font-size:24px;">導入前に確認できること</h3>
+              <ul class="benefit-list">
+                <li>現在の運用フローとの相性</li>
+                <li>複数市場への対応イメージ</li>
+                <li>価格・在庫・出品業務の改善余地</li>
+                <li>無料トライアル期間中の実務検証</li>
+              </ul>
+              <div style="margin-top:22px;">
+                <a href="#contact" class="link-arrow">お問い合わせはこちら →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">
+            <span class="dot"></span>
+            FAQ
+          </span>
+          <h2>導入前によくあるご質問</h2>
+          <p>
+            問い合わせ前に把握しておきたいポイントを、シンプルにまとめています。
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item reveal active">
+            <button class="faq-q" type="button">
+              <span class="q-left">
+                <span class="faq-index">Q1</span>
+                <span>Amazon公式APIに対応していますか？</span>
+              </span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" style="max-height: 220px;">
+              <div class="faq-a-inner">
+                GNASはAmazon販売業務の効率化を目的としたシステムとして設計されています。
+                実際の接続仕様やAPI連携範囲は、公開時に正式な仕様へ置き換えてご案内ください。
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item reveal">
+            <button class="faq-q" type="button">
+              <span class="q-left">
+                <span class="faq-index">Q2</span>
+                <span>無料体験はできますか？</span>
+              </span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                はい。現在は正式リリース記念として、30日無料トライアルを実施中です。
+                実際の運用に近い形で操作感をご確認いただけます。
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item reveal">
+            <button class="faq-q" type="button">
+              <span class="q-left">
+                <span class="faq-index">Q3</span>
+                <span>海外Amazonにも対応していますか？</span>
+              </span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                はい。GNASは世界15マーケットプレイス対応を前提とした構成です。
+                越境販売を見据えた運用にもフィットしやすい設計です。
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item reveal">
+            <button class="faq-q" type="button">
+              <span class="q-left">
+                <span class="faq-index">Q4</span>
+                <span>FBM専用ですか？</span>
+              </span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                現在の訴求設計では、主な対象ユーザーをAmazon FBM出品者として表現しています。
+                必要に応じて、将来的な対象範囲の説明を追加可能です。
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item reveal">
+            <button class="faq-q" type="button">
+              <span class="q-left">
+                <span class="faq-index">Q5</span>
+                <span>初期費用はありますか？</span>
+              </span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                このLPでは月額22,000円（税込）を主軸にしたシンプルな料金表示にしています。
+                実運用では、初期費用の有無に合わせて記載を確定してください。
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item reveal">
+            <button class="faq-q" type="button">
+              <span class="q-left">
+                <span class="faq-index">Q6</span>
+                <span>どのような事業者に向いていますか？</span>
+              </span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                中古販売事業者、リユース事業者、ネットショップ運営者、EC事業者など、
+                Amazon販売を効率化したい事業者に適しています。
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sm" id="contact">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div>
+            <span class="eyebrow">
+              <span class="dot"></span>
+              Final CTA
+            </span>
+            <h2>Amazon販売を、もっとスマートに。</h2>
+            <p>
+              まずは30日無料トライアルから。<br />
+              GNASで、在庫管理・価格改定・出品管理の煩雑さをひとつにまとめましょう。
+            </p>
+
+            <div class="cta-actions">
+              <a href="#contact-form" class="btn btn-primary">今すぐ30日無料トライアル</a>
+              <a href="mailto:info@example.com" class="btn btn-dark">お問い合わせ</a>
+            </div>
+          </div>
+
+          <div class="contact-card" id="contact-form">
+            <h3>お問い合わせ・お申し込み</h3>
+            <p>
+              フォーム送信先は、公開時に実際の受付導線へ差し替えてください。
+            </p>
+
+            <form action="#" method="post" class="form-grid" onsubmit="event.preventDefault(); alert('送信先を設定してください。');">
+              <div class="form-grid two">
+                <div class="field">
+                  <label for="name">お名前</label>
+                  <input id="name" name="name" type="text" placeholder="例）山田 太郎" required />
+                </div>
+                <div class="field">
+                  <label for="company">会社名</label>
+                  <input id="company" name="company" type="text" placeholder="例）株式会社GNAS" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="email">メールアドレス</label>
+                <input id="email" name="email" type="email" placeholder="example@company.jp" required />
+              </div>
+
+              <div class="field">
+                <label for="message">ご相談内容</label>
+                <textarea id="message" name="message" placeholder="ご検討中の内容やご質問をご記入ください。"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">無料トライアル・お問い合わせを送信</button>
+            </form>
+
+            <p class="form-note">
+              ※ このデモでは送信処理は実装していません。フォーム連携先やCRM接続を設定してご利用ください。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-box">
+        <div class="brand" style="pointer-events:none;">
+          <img src="./assets/gnas-logo.png" alt="GNAS ロゴ" class="brand-logo" />
+          <span class="brand-text">
+            <strong>GNAS</strong>
+            <span>Global NAS System</span>
+          </span>
+        </div>
+
+        <div class="footer-links">
+          <a href="#features">機能</a>
+          <a href="#pricing">料金</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">お問い合わせ</a>
+        </div>
+
+        <p>© 2026 GNAS. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.querySelector('.site-header');
+    const menuToggle = document.getElementById('menuToggle');
+    const siteNav = document.getElementById('siteNav');
+    const faqItems = document.querySelectorAll('.faq-item');
+    const revealItems = document.querySelectorAll('.reveal');
+
+    const handleScrollHeader = () => {
+      if (window.scrollY > 10) {
+        header.classList.add('is-scrolled');
+      } else {
+        header.classList.remove('is-scrolled');
+      }
+    };
+
+    handleScrollHeader();
+    window.addEventListener('scroll', handleScrollHeader);
+
+    menuToggle?.addEventListener('click', () => {
+      const isOpen = siteNav.classList.toggle('open');
+      menuToggle.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    siteNav?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        siteNav.classList.remove('open');
+        menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.faq-q');
+      const answer = item.querySelector('.faq-a');
+
+      btn.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+
+        faqItems.forEach(other => {
+          other.classList.remove('active');
+          const otherA = other.querySelector('.faq-a');
+          otherA.style.maxHeight = null;
+        });
+
+        if (!isActive) {
+          item.classList.add('active');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.14,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealItems.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
